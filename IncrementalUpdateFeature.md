@@ -6,26 +6,31 @@ The Incremental Update feature is a new srcML archive that allows for *increment
 
 A srcML file that represents an individual XML file is structured like this:
 
-	<unit filename="myfile.c"><!-- srcML for myfile.c --></unit>
-
+```xml
+<unit filename="myfile.c"><!-- srcML for myfile.c --></unit>
+```
 There is a single unit element that then contains the srcML version of the source code. This is primarily useful when you want to analyze a single file. Because it represents a single source file, it is very easy to re-generate when the file changes.
 
 A multi-file archive is structured like this:
 
-    <unit>
-        <unit filename="myfile.c"><!-- srcML for myfile.c --></unit>
-		<unit filename="myheader.h"><!-- srcML for myheader.h --></unit>
-    </unit>
+```xml
+<unit>
+    <unit filename="myfile.c"><!-- srcML for myfile.c --></unit>
+	<unit filename="myheader.h"><!-- srcML for myheader.h --></unit>
+</unit>
+```
 
 There is a single root unit that contains other sub-units. Each of these sub-units represents a complete source file. This structure is very useful for querying the project or doing a large-scale transformation. Because the "filename" attribute is stored with each unit, it is also very easy to write all of the source code out to disk.
 
 A very common query when using the `ABB.SrcML` framework is to do a query like this:
 
-	var archive = new SrcMLFile("pathToXml");
-	var newOps = from fileUnit in archive.FileUnits
-			     from op in fileUnit.Descendants(OP.Operator)
-				 where op.Value == "new"
-			     select op;
+```C#
+var archive = new SrcMLFile("pathToXml");
+var newOps = from fileUnit in archive.FileUnits
+		     from op in fileUnit.Descendants(OP.Operator)
+			 where op.Value == "new"
+		     select op;
+```
 
 This iterates over all of the files in the archive and looks for instances of the `new` operator. This makes it easy to do searches or make changes to an entire development project instead of file-by-file.
 
@@ -112,9 +117,11 @@ The primary feature of this class, though, is that it implements the `IProject` 
 
 A common use of this is to do:
 
-	IProject directory = new DirectoryProject("/path/to/source/code");
-	SrcMLArchive archive = new SrcMLArchive(directory);
-	archive.StartMonitoring(); // causes directory.StartMonitoring() to execute
+```C#
+IProject directory = new DirectoryProject("/path/to/source/code");
+SrcMLArchive archive = new SrcMLArchive(directory);
+archive.StartMonitoring(); // causes directory.StartMonitoring() to execute
+```
 
 When `archive` is notified that there is a change, it creates/updates/removes the related srcML and then fires its own `SourceChangedEvent`
 
