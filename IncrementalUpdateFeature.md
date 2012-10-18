@@ -16,7 +16,7 @@ A multi-file archive is structured like this:
 ```xml
 <unit>
     <unit filename="myfile.c"><!-- srcML for myfile.c --></unit>
-	<unit filename="myheader.h"><!-- srcML for myheader.h --></unit>
+    <unit filename="myheader.h"><!-- srcML for myheader.h --></unit>
 </unit>
 ```
 
