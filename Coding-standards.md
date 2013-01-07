@@ -113,3 +113,5 @@ For example, `String` class should be in String.cs file and `List<T>` class shou
 
 For example, the source file for `System.Collections.Generic.List<T>` should be in the System\Collections\Generic directory.
 
+##Setting Options in Visual Studio
+Visual Studio's formatting options can be adjusted to comply with these coding standards. Open the Options dialog from the Tools->Options menu and navigate to the C# Formatting options. These can then be set as necessary.
