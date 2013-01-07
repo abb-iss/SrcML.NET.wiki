@@ -115,3 +115,4 @@ For example, the source file for `System.Collections.Generic.List<T>` should be 
 
 ##Setting Options in Visual Studio
 Visual Studio's formatting options can be adjusted to comply with these coding standards. Open the Options dialog from the Tools->Options menu and navigate to the C# Formatting options. These can then be set as necessary.
+![Visual Studio formatting screenshot](https://github.com/abb-iss/SrcML.NET/wiki/img/VS_formatting_screenshot.png)
