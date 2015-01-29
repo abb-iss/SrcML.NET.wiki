@@ -68,15 +68,10 @@ There are very limited cases when omitting braces might be acceptable, such as w
 	Right: Foo()
 	Wrong: Foo ()
 
-**Do Not** use spaces after or before brackets.
+**Avoid** use spaces after or before brackets.
 
-	Right: x = dataArray[index];
-	Wrong: x = dataArray[ index ];
-
-**Do Not** use spaces before flow control statements.
-
-	Right: while(x==y)
-	Wrong: while (x==y)
+	Preferred: x = dataArray[index];
+	Acceptable: x = dataArray[ index ];
 
 **Do Not** use spaces before or after unary operators.
 
@@ -108,10 +103,6 @@ Multiple internal types in one file are allowed.
 **Do** name the source file with the name of the public type it contains.
 
 For example, `String` class should be in String.cs file and `List<T>` class should be in List.cs file.
-
-**Do** organize the directory hierarchy just like the namespace hierarchy.
-
-For example, the source file for `System.Collections.Generic.List<T>` should be in the System\Collections\Generic directory.
 
 ##Setting Options in Visual Studio
 Visual Studio's formatting options can be adjusted to comply with these coding standards. Open the Options dialog from the Tools->Options menu and navigate to the C# Formatting options. These can then be set as necessary.
