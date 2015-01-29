@@ -68,7 +68,7 @@ There are very limited cases when omitting braces might be acceptable, such as w
 	Right: Foo()
 	Wrong: Foo ()
 
-**Avoid** use spaces after or before brackets.
+**Avoid** using spaces after or before brackets.
 
 	Preferred: x = dataArray[index];
 	Acceptable: x = dataArray[ index ];
